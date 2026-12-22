@@ -125,4 +125,8 @@ while time.time() < fin:
     except Exception as e:  # red de GitHub, etc.: se sigue
         log(f"Intento {n}: fallo de red ({e}); se sigue")
     time.sleep(INTERVALO)
-log("Fin de esta ejecución; la siguiente la lanza el horario.")
+log("Fin de esta ejecución sin máquina; se lanza el relevo.")
+# Solo aquí (acabó el tiempo sin máquina) se pide el relevo: con máquina, «ya existe» o error, no.
+if os.environ.get("GITHUB_OUTPUT"):
+    with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as salida:
+        salida.write("seguir=1\n")
