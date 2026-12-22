@@ -6,6 +6,10 @@ on:
   schedule:
     - cron: "5 */6 * * *"
   workflow_dispatch:
+    inputs:
+      minutos:
+        description: "Minutos que reintenta (345 por defecto)"
+        default: "345"
 
 concurrency:
   group: pedir-oracle
@@ -32,6 +36,7 @@ jobs:
           OCI_FINGERPRINT: ${{ secrets.OCI_FINGERPRINT }}
           OCI_KEY: ${{ secrets.OCI_KEY }}
           OCI_REGION: eu-madrid-1
+          DURACION_MIN: ${{ github.event.inputs.minutos || '345' }}
           OCI_AD: ${{ secrets.OCI_AD }}
           OCI_IMAGE: ${{ secrets.OCI_IMAGE }}
           OCI_SUBNET: ${{ secrets.OCI_SUBNET }}
