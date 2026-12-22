@@ -1,0 +1,39 @@
+name: Pedir servidor Oracle
+
+# Cada ejecución reintenta cada minuto durante ~5 h 45 min; el horario lanza la siguiente cada 6 h.
+# concurrency evita dos a la vez (la de horario espera a que acabe la anterior).
+on:
+  schedule:
+    - cron: "5 */6 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: pedir-oracle
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  pedir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet oci
+      - run: python pedir.py
+        env:
+          OCI_USER: ${{ secrets.OCI_USER }}
+          OCI_TENANCY: ${{ secrets.OCI_TENANCY }}
+          OCI_FINGERPRINT: ${{ secrets.OCI_FINGERPRINT }}
+          OCI_KEY: ${{ secrets.OCI_KEY }}
+          OCI_REGION: eu-madrid-1
+          OCI_AD: ${{ secrets.OCI_AD }}
+          OCI_IMAGE: ${{ secrets.OCI_IMAGE }}
+          OCI_SUBNET: ${{ secrets.OCI_SUBNET }}
+          SSH_PUBKEY: ${{ secrets.SSH_PUBKEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
