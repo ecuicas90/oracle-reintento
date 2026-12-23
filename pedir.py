@@ -1,5 +1,5 @@
 """
-Pide a Oracle Cloud la máquina ARM gratis (VM.Standard.A1.Flex, 4 OCPU / 24 GB, 200 GB) cada minuto hasta que haya
+Pide a Oracle Cloud la máquina ARM gratis (VM.Standard.A1.Flex, 2 OCPU / 12 GB, 200 GB) cada minuto hasta que haya
 capacidad en Madrid. Corre en GitHub Actions, así sigue con el PC apagado. Para en la primera que se cree y abre un
 Issue en el repo para avisar por correo. Si la máquina ya existe, no hace nada: nunca crea dos.
 
@@ -82,7 +82,7 @@ detalles = oci.core.models.LaunchInstanceDetails(
     compartment_id=T,
     display_name=NOMBRE,
     shape="VM.Standard.A1.Flex",
-    shape_config=oci.core.models.LaunchInstanceShapeConfigDetails(ocpus=4, memory_in_gbs=24),
+    shape_config=oci.core.models.LaunchInstanceShapeConfigDetails(ocpus=2, memory_in_gbs=12),
     source_details=oci.core.models.InstanceSourceViaImageDetails(image_id=env["OCI_IMAGE"], boot_volume_size_in_gbs=200),
     create_vnic_details=oci.core.models.CreateVnicDetails(subnet_id=env["OCI_SUBNET"], assign_public_ip=True),
     metadata={"ssh_authorized_keys": env["SSH_PUBKEY"]},
